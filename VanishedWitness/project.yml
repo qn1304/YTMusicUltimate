@@ -34,6 +34,9 @@ targets:
         CURRENT_PROJECT_VERSION: "1"
         INFOPLIST_KEY_UILaunchScreen_Generation: true
         CODE_SIGN_STYLE: Automatic
+    scheme:
+      testTargets:
+        - VanishedWitnessTests
     info:
       path: Info.plist
       properties:
@@ -52,9 +55,21 @@ targets:
         UIUserInterfaceStyle: Dark
         ITSAppUsesNonExemptEncryption: false
         # Pretendard 폰트 (Resources/Fonts/README.md 설치 안내 참고)
+        # Resources는 폴더 레퍼런스로 번들에 복사되므로 경로를 포함한다
         UIAppFonts:
-          - Pretendard-Regular.otf
-          - Pretendard-Medium.otf
-          - Pretendard-SemiBold.otf
-          - Pretendard-Bold.otf
+          - Resources/Fonts/Pretendard-Regular.otf
+          - Resources/Fonts/Pretendard-Medium.otf
+          - Resources/Fonts/Pretendard-SemiBold.otf
+          - Resources/Fonts/Pretendard-Bold.otf
         CADisableMinimumFrameDurationOnPhone: true
+
+  VanishedWitnessTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: VanishedWitness
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: kr.vanishedwitness.game.tests

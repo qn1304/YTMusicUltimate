@@ -88,10 +88,10 @@ struct VerdictScaleView: View {
                     .frame(height: 6)
 
                 HStack {
-                    plateView(label: config.leftLabel, count: leftCount, side: .left)
+                    plateView(label: config.leftLabel, side: .left)
                         .offset(y: 46 + CGFloat(tiltAngle) * 1.8)
                     Spacer()
-                    plateView(label: config.rightLabel, count: rightCount, side: .right)
+                    plateView(label: config.rightLabel, side: .right)
                         .offset(y: 46 - CGFloat(tiltAngle) * 1.8)
                 }
             }
@@ -116,7 +116,7 @@ struct VerdictScaleView: View {
         return "저울. 왼쪽 \(leftCount)개, 오른쪽 \(rightCount)개. \(direction)."
     }
 
-    private func plateView(label: String, count: Int, side: Placement) -> some View {
+    private func plateView(label: String, side: Placement) -> some View {
         VStack(spacing: 6) {
             // 접시 위 증거 토큰
             HStack(spacing: 3) {
