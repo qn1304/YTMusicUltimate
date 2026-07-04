@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "puzzles": [
+    {
+      "id": "guestbook_search",
+      "sceneId": "scene1",
+      "engine": "search",
+      "title": "방명록",
+      "prompt": "8년 전 조문 기록. 페이지를 넘기며 눈에 걸리는 이름을 찾아보세요.",
+      "search": {
+        "pages": [
+          {
+            "label": "8년 전 · 첫째 날",
+            "entries": [
+              { "id": "e1", "name": "김복순", "message": "좋은 곳으로 가시게." },
+              { "id": "e2", "name": "302호 주민", "message": "삼가 고인의 명복을 빕니다." },
+              { "id": "e3", "name": "박재현", "message": "형님, 미안합니다. 아무것도 몰랐습니다." }
+            ]
+          },
+          {
+            "label": "8년 전 · 둘째 날",
+            "entries": [
+              { "id": "e4", "name": "동네 상가 일동", "message": "고인의 명복을 빕니다." },
+              { "id": "e5", "name": "정하은", "message": "죄송합니다." },
+              { "id": "e6", "name": "이순영", "message": "지수야, 누나가 미안해." }
+            ]
+          },
+          {
+            "label": "8년 전 · 셋째 날",
+            "entries": [
+              { "id": "e7", "name": "한소원", "message": "오빠. 내가 끝까지 알아낼게." },
+              { "id": "e8", "name": "익명", "message": "진실은 언젠가 드러납니다." }
+            ]
+          }
+        ],
+        "targetEntryId": "e5",
+        "wrongPickText": "아는 이름이 아니다. 손끝이 자꾸 다른 페이지로 간다."
+      },
+      "successScript": [
+        { "type": "monologue", "text": "…내 이름. 내 글씨. 「죄송합니다」." },
+        { "type": "monologue", "text": "나는 이 조문에 왔었다. 그리고 그 한마디를 적고 도망치듯 나갔다. 잊고 있었던 게 아니라, 잊기로 했던 기억이다." },
+        { "type": "silence" },
+        { "type": "wait", "seconds": 2.5 },
+        { "type": "voice", "speaker": "소원", "text": "당신은 알고 있었죠." },
+        { "type": "voice", "speaker": "소원", "text": "이 방에서 나가고 싶다면, 그날 밤을 다시 살아내세요." },
+        { "type": "lighting", "preset": "memorialDim" },
+        { "type": "sound", "event": "panelSlide" },
+        { "type": "setFlag", "flag": "scene1_panel_open" },
+        { "type": "achievement", "id": "first_crack" },
+        { "type": "monologue", "text": "조명이 어두워진다. 한지수의 액자가 걸려 있던 벽이 ─ 옆으로 열리고 있다." }
+      ],
+      "cancelable": true
+    },
+    {
+      "id": "livingroom_cabinet",
+      "sceneId": "scene2",
+      "engine": "codeLock",
+      "title": "잠긴 캐비닛",
+      "prompt": "네 자리 숫자 자물쇠. 힌트는 이 방 어딘가에 있다.",
+      "codeLock": {
+        "length": 4,
+        "answer": "1105",
+        "keypadHint": "월과 일, 네 자리.",
+        "wrongText": "잠금은 꿈쩍도 하지 않는다. 날짜가 틀린 걸까 ─ 아니면 내 기억이 틀린 걸까.",
+        "requiredFlags": ["scene2_news_date_seen", "scene2_diary_read"],
+        "missingFlagText": "무작정 돌릴 숫자가 아니다. 이 방의 기록들을 먼저 봐야 한다."
+      },
+      "successScript": [
+        { "type": "monologue", "text": "1105. 뉴스가 기억하는 그날. 자물쇠가 힘없이 풀린다." },
+        { "type": "monologue", "text": "일기장의 날짜는 11월 7일이었다. 기록조차 그날로부터 도망쳤던 거다. 나처럼." },
+        { "type": "item", "give": "diary_copy" },
+        { "type": "monologue", "text": "캐비닛 안 ─ 일기장 그 페이지의 사본이 들어 있다. 누군가 먼저 복사해 둔 것이다. 챙겨 간다." },
+        { "type": "setFlag", "flag": "scene2_cabinet_open" }
+      ],
+      "cancelable": true
+    },
+    {
+      "id": "records_matching",
+      "sceneId": "scene3",
+      "engine": "matching",
+      "title": "진술 대조",
+      "prompt": "한지수의 진술과 목격자 진술을 대조해, 서로 모순되는 쌍을 연결하세요.",
+      "matching": {
+        "leftTitle": "한지수의 진술",
+        "rightTitle": "목격자 진술",
+        "left": [
+          { "id": "s1", "text": "「그날 밤 나는 집에서 혼자 잤다. 밖에 나간 적 없다.」" },
+          { "id": "s2", "text": "「건물 배전함 근처에는 간 적도 없다.」" },
+          { "id": "s3", "text": "「이웃들과 다툰 건 관리비 때문이지, 원한은 없다.」" }
+        ],
+        "right": [
+          { "id": "w1", "text": "「밤 10시쯤 한지수 씨가 골목 반대편에서 급히 걸어오는 걸 봤어요.」" },
+          { "id": "w2", "text": "「11시 23분, 배전함 앞에서 젊은 남자를 봤습니다. (참고인: 정하준 ─ 확인 불요 처리)」" },
+          { "id": "w3", "text": "「한지수 씨가 '두고 보자'고 소리치는 걸 여러 명이 들었어요.」" }
+        ],
+        "pairs": [ ["s1", "w1"], ["s2", "w2"], ["s3", "w3"] ],
+        "wrongText": "이 두 진술은 어긋나지 않는다. 다시 읽어 보자."
+      },
+      "successScript": [
+        { "type": "monologue", "text": "전부 어긋난다. 한지수는 그날 밤 집에 없었다. ─ 그런데 왜 그렇게 말했을까." },
+        { "type": "monologue", "text": "파일 뒤쪽, 접힌 메모. 「피의자는 당시 불륜 관계였던 이웃집에 있었던 것으로 추정되나 본인이 완강히 부인」." },
+        { "type": "monologue", "text": "…한지수도 침묵했던 거다. 자기 알리바이를, 다른 이유로. 나와 똑같이." },
+        { "type": "monologue", "text": "그리고 저 한 줄. 「배전함 앞의 젊은 남자 ─ 정하준. 확인 불요 처리」. 무시되고 넘어간 단서. 접수 시각 23시 11분… 아니, 11시 23분." },
+        { "type": "setFlag", "flag": "scene3_matching_done" },
+        { "type": "achievement", "id": "ignored_line" }
+      ],
+      "cancelable": true
+    },
+    {
+      "id": "records_keypad",
+      "sceneId": "scene3",
+      "engine": "keypad",
+      "title": "서류 캐비닛",
+      "prompt": "번호 자물쇠. 무시된 진술이 기록된 시각을 입력하세요.",
+      "keypad": {
+        "answer": "1123",
+        "maxLength": 4,
+        "wrongText": "열리지 않는다. 그 진술이 남긴 숫자를 다시 떠올려 보자."
+      },
+      "successScript": [
+        { "type": "monologue", "text": "11시 23분. 아무도 확인하지 않은 시각이 열쇠가 된다." },
+        { "type": "item", "give": "statement_copy" },
+        { "type": "monologue", "text": "캐비닛 안 ─ 그 진술서의 사본. 「정하준 ─ 확인 불요 처리」에 붉은 밑줄이 그어져 있다. 소원의 밑줄이다. 챙겨 간다." },
+        { "type": "setFlag", "flag": "scene3_cabinet_open" }
+      ],
+      "cancelable": true
+    },
+    {
+      "id": "letter_dial",
+      "sceneId": "scene4",
+      "engine": "dial",
+      "title": "다이얼 자물쇠",
+      "prompt": "편지의 마지막 문장을 다이얼로 맞추세요.",
+      "dial": {
+        "rings": [
+          { "options": ["그날", "이제", "우리", "아직"] },
+          { "options": ["네가", "내가", "누가", "모두"] },
+          { "options": ["기억", "용서", "결정", "침묵"] },
+          { "options": ["했어", "해줘", "해", "할게"] }
+        ],
+        "answer": [1, 0, 2, 2],
+        "wrongText": "다이얼이 헛돈다. 편지의 마지막 문장, 토씨 하나까지."
+      },
+      "successScript": [
+        { "type": "monologue", "text": "「이제 ─ 네가 ─ 결정 ─ 해」. 딸깍." },
+        { "type": "item", "give": "letter_copy" },
+        { "type": "monologue", "text": "자물쇠 아래 작은 함이 열린다. 편지의 사본. …이것까지 세 장이 됐다. 내 기록, 남의 기록, 오빠의 기록." },
+        { "type": "setFlag", "flag": "scene4_dial_open" },
+        { "type": "haptic", "pattern": "lowPulse" }
+      ],
+      "cancelable": true
+    },
+    {
+      "id": "verdict_scale",
+      "sceneId": "scene5",
+      "engine": "verdict",
+      "title": "판결",
+      "prompt": "수집한 증거를 저울 위에 올리세요. 어느 쪽으로 기울어도 문은 열립니다.",
+      "verdict": {
+        "leftLabel": "나는 그때 알고 있었다",
+        "rightLabel": "나는 확신이 없었다",
+        "evidence": [
+          {
+            "id": "diary_copy",
+            "name": "일기장 사본",
+            "detail": "「잘못 본 걸 수도 있다. 잘못 본 거다.」 ─ 이틀 뒤에 적힌, 열아홉 살의 글씨.",
+            "leftReading": "확신이 없었다면, '잘못 본 거다'라고 스스로를 설득할 필요도 없었다.",
+            "rightReading": "정말로 알았다면, 이렇게까지 흔들리는 문장을 쓰지는 않았을 것이다."
+          },
+          {
+            "id": "statement_copy",
+            "name": "진술서 사본",
+            "detail": "「11시 23분, 배전함 앞의 젊은 남자. 참고인: 정하준 ─ 확인 불요 처리.」",
+            "leftReading": "경찰조차 스친 단서를, 나는 두 눈으로 직접 봤다.",
+            "rightReading": "어두운 골목의 실루엣. 경찰도 확인하지 않은 것을 열아홉 살이 확신할 수 있었을까."
+          },
+          {
+            "id": "letter_copy",
+            "name": "편지 사본",
+            "detail": "「네가 말 안 해준 거, 알고 있어.」 ─ 부치지 못한 오빠의 글씨.",
+            "leftReading": "오빠는 알고 있었다. 내가 '말하지 않기로 한 것'을. 침묵은 선택이었다.",
+            "rightReading": "오빠의 문장이지 내 기억은 아니다. 오빠도 내가 무엇을 봤는지는 끝내 몰랐다."
+          }
+        ],
+        "confirmPrompt": "이대로 판결합니다. 되돌릴 수 없습니다.",
+        "tieBreakText": "저울이 평형이다. 이 방은 평형을 판결로 인정하지 않는다. 하나라도 옮겨야 한다."
+      },
+      "successScript": [
+        { "type": "sound", "event": "allStop" },
+        { "type": "haptic", "pattern": "stop" },
+        { "type": "wait", "seconds": 3.0 },
+        { "type": "monologue", "text": "진동이 뚝 멈춘다. 완전한 정적." },
+        { "type": "monologue", "text": "문이 열린다. 축하도, 종소리도 없이. 그냥, 열린다." },
+        { "type": "setFlag", "flag": "scene5_verdict_done" },
+        { "type": "achievement", "id": "verdict_reached" }
+      ],
+      "cancelable": false
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+/* 사라진 증인 — 한국어 문자열
+   게임 콘텐츠(대사·퍼즐·연출)는 Resources/GameData/*.json에서 관리하고,
+   이 파일은 시스템 연동 문자열만 담는다. */
+
+"CFBundleDisplayName" = "사라진 증인";

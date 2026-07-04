@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "cutscenes": [
+    {
+      "id": "prologue",
+      "title": "초대장",
+      "steps": [
+        { "type": "lighting", "preset": "blackout" },
+        { "type": "wait", "seconds": 1.0 },
+        { "type": "caption", "text": "8년 전, 오래된 다세대 주택에서 화재가 있었다." },
+        { "type": "caption", "text": "3층에 살던 한지수는 방화 혐의로 기소되었고, 끝까지 결백을 주장했지만 유죄 판결을 받았다." },
+        { "type": "caption", "text": "그리고 수감 2년 만에, 스스로 목숨을 끊었다." },
+        { "type": "wait", "seconds": 1.5 },
+        { "type": "caption", "text": "나, 정하은은 그날 밤 진실의 조각 하나를 갖고 있었다." },
+        { "type": "caption", "text": "오빠가 불법으로 개조한 전기배선을 만지다 누전을 일으키는 것을 ─ 우연히 봤다." },
+        { "type": "caption", "text": "나는 그것을 아무에게도 말하지 않았다. 오빠를 지키기 위해서였다. …라고, 8년 동안 스스로에게 되뇌어 왔다." },
+        { "type": "wait", "seconds": 1.5 },
+        { "type": "caption", "text": "오늘, 한 통의 초대장이 도착했다." },
+        { "type": "caption", "text": "「한지수 10주기 추모 전시에 초대합니다. ─ 한소원」" },
+        { "type": "wait", "seconds": 1.0 }
+      ]
+    },
+    {
+      "id": "epilogue",
+      "title": "에필로그",
+      "steps": [
+        { "type": "lighting", "preset": "blackout" },
+        { "type": "wait", "seconds": 1.5 },
+        { "type": "caption", "text": "하은은 방을 나선다." },
+        { "type": "caption", "text": "아무것도 해결되지 않았다." },
+        { "type": "caption", "text": "오빠는 여전히 자유롭고, 한지수는 여전히 죽어 있으며, 하은은 여전히 그날의 선택을 안고 살아가야 한다." },
+        { "type": "wait", "seconds": 1.2 },
+        { "type": "caption", "text": "유일하게 달라진 것은," },
+        { "type": "caption", "text": "이제 그것을 부정할 수 없게 됐다는 것뿐이다." },
+        { "type": "wait", "seconds": 2.0 }
+      ]
+    }
+  ]
+}
