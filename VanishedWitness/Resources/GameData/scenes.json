@@ -1,0 +1,458 @@
+{
+  "version": 1,
+  "scenes": [
+    {
+      "id": "scene1",
+      "index": 1,
+      "title": "추모관",
+      "subtitle": "도입",
+      "moodDescription": "차분하고 정갈한 추모 전시장. 조문객처럼 자연스럽게 걸어 들어오게 되는 공간.",
+      "palette": { "background": "#1C1916", "midground": "#2B2620", "accent": "#C9A468", "fog": "#3A342B" },
+      "lightingPreset": "memorialWarm",
+      "ambiencePreset": "memorial",
+      "artKey": "memorial",
+      "parallaxIntensity": 0.5,
+      "entryScript": [
+        { "type": "lighting", "preset": "memorialWarm" },
+        { "type": "sound", "event": "ambienceStart" },
+        { "type": "monologue", "text": "문이 등 뒤에서 닫혔다. 잔잔한 조문 음악. 국화 냄새가 나는 것 같은, 정갈한 공간." },
+        { "type": "monologue", "text": "초대장에는 분명 '한지수 10주기 추모 전시'라고 적혀 있었다. 10주기라니. 그 화재는 8년 전이었다. 계산이 맞지 않는다는 걸 알면서도, 나는 여기까지 왔다." },
+        { "type": "monologue", "text": "발신인, 한소원. 그 사람의 여동생." }
+      ],
+      "hotspots": [
+        {
+          "id": "portrait",
+          "name": "한지수의 사진",
+          "x": 0.50, "y": 0.30, "w": 0.22, "h": 0.26,
+          "symbol": "person.crop.rectangle",
+          "a11yHint": "영정 사진을 자세히 봅니다.",
+          "examineScript": [
+            { "type": "monologue", "text": "액자 속의 남자는 웃고 있다. 뉴스에서 봤던 얼굴보다 훨씬 젊고, 훨씬 평범하다." },
+            { "type": "monologue", "text": "한지수. 방화범. …이라고, 판결문에는 적혀 있었다." }
+          ],
+          "repeatText": "액자 속 시선이 나를 따라오는 것 같아서, 오래 보고 있을 수가 없다."
+        },
+        {
+          "id": "flowers",
+          "name": "국화 화환",
+          "x": 0.16, "y": 0.62, "w": 0.18, "h": 0.24,
+          "symbol": "leaf",
+          "a11yHint": "화환을 살펴봅니다.",
+          "examineScript": [
+            { "type": "monologue", "text": "리본에는 아무 이름도 없다. 조화(弔花)는 전부 새것이다. 오늘 아침에 놓인 것처럼." },
+            { "type": "monologue", "text": "8년 동안 이 자리를 지켜온 사람이 있다는 뜻이다." }
+          ],
+          "repeatText": "새하얀 국화. 향은 나지 않는다."
+        },
+        {
+          "id": "notice",
+          "name": "전시 안내문",
+          "x": 0.82, "y": 0.40, "w": 0.14, "h": 0.18,
+          "symbol": "doc.text",
+          "a11yHint": "벽에 붙은 안내문을 읽습니다.",
+          "examineScript": [
+            { "type": "monologue", "text": "「한지수 10주기 추모 전시. 오늘의 관람객은 한 분입니다. 조용히, 천천히, 그날을 기억해 주세요.」" },
+            { "type": "monologue", "text": "한 분. …나 말고는 아무도 초대되지 않았다는 뜻이다." },
+            { "type": "setFlag", "flag": "scene1_notice_read" }
+          ],
+          "repeatText": "「오늘의 관람객은 한 분입니다.」 그 문장이 자꾸 눈에 밟힌다."
+        },
+        {
+          "id": "guestbook",
+          "name": "방명록",
+          "x": 0.63, "y": 0.72, "w": 0.18, "h": 0.16,
+          "symbol": "book.closed",
+          "a11yHint": "방명록을 펼쳐 조문 기록을 살펴봅니다.",
+          "puzzleId": "guestbook_search"
+        }
+      ],
+      "exit": {
+        "requiredFlag": "scene1_panel_open",
+        "lockedPrompt": "출구가 보이지 않는다. 들어온 문은 잠겨 있다.",
+        "name": "열린 벽면 패널",
+        "x": 0.35, "y": 0.55
+      },
+      "exitScript": [
+        { "type": "monologue", "text": "액자로 위장돼 있던 벽면 패널이 옆으로 밀려나 있다. 그 너머는 어둡고, 어딘가 익숙한 냄새가 난다." },
+        { "type": "sound", "event": "panelSlide" },
+        { "type": "transition", "to": "scene2", "style": "fog" }
+      ],
+      "transitionStyle": "fog"
+    },
+    {
+      "id": "scene2",
+      "index": 2,
+      "title": "그날의 거실",
+      "subtitle": "자기 기록",
+      "moodDescription": "8년 전 화재 당시의 거실을 그대로 재현한 공간. 가장자리가 그을려 있고, 벽지가 군데군데 벗겨져 있다.",
+      "palette": { "background": "#241A14", "midground": "#3A241A", "accent": "#D98E4A", "fog": "#4A342A" },
+      "lightingPreset": "sunsetNostalgia",
+      "ambiencePreset": "livingRoom",
+      "artKey": "livingRoom",
+      "parallaxIntensity": 0.7,
+      "entryScript": [
+        { "type": "lighting", "preset": "sunsetNostalgia" },
+        { "type": "sound", "event": "ambienceShift" },
+        { "type": "monologue", "text": "…우리 집 거실이다. 아니, 우리 집이었던 곳의 거실이다." },
+        { "type": "monologue", "text": "노을빛. 낡은 소파. 벽지의 그을음까지. 시간이 그날 저녁에서 멈춘 채 통째로 옮겨져 있다." },
+        { "type": "monologue", "text": "은은한 탄내가 공간 전체에 배어 있다. 코가 아니라 기억이 맡는 냄새다." },
+        { "type": "haptic", "pattern": "subtleRumble" }
+      ],
+      "hotspots": [
+        {
+          "id": "family_photo",
+          "name": "가족사진",
+          "x": 0.20, "y": 0.30, "w": 0.16, "h": 0.20,
+          "symbol": "photo.on.rectangle",
+          "a11yHint": "선반 위 가족사진을 봅니다.",
+          "examineScript": [
+            { "type": "monologue", "text": "나, 오빠, 부모님. 화재가 나기 전 해 여름이다. 오빠는 이때 이미 집 전기를 직접 손보고 있었다. \"업자 부르면 돈 아깝다\"면서." },
+            { "type": "monologue", "text": "사진 속의 나는 아무것도 모르는 얼굴로 웃고 있다." }
+          ],
+          "repeatText": "사진 유리에 내 얼굴이 겹쳐 비친다."
+        },
+        {
+          "id": "sofa",
+          "name": "낡은 소파",
+          "x": 0.50, "y": 0.68, "w": 0.30, "h": 0.20,
+          "symbol": "sofa",
+          "a11yHint": "소파에 앉아 봅니다.",
+          "examineScript": [
+            { "type": "monologue", "text": "앉는 순간, 바닥이 미세하게 떨린다." },
+            { "type": "haptic", "pattern": "subtleRumble" },
+            { "type": "monologue", "text": "…그날 밤의 잔진동. 벽 안에서 무언가 타닥거리던, 그 소리 없는 떨림이 몸에 되살아난다." },
+            { "type": "setFlag", "flag": "scene2_sofa_sat" }
+          ],
+          "repeatText": "떨림은 멎지 않는다. 내 것인지 소파의 것인지 모르겠다."
+        },
+        {
+          "id": "tv",
+          "name": "TV",
+          "x": 0.79, "y": 0.52, "w": 0.18, "h": 0.20,
+          "symbol": "tv",
+          "a11yHint": "켜져 있는 TV 화면을 봅니다.",
+          "examineScript": [
+            { "type": "monologue", "text": "TV가 혼자 켜져 있다. 그날의 뉴스가 반복 재생되고 있다." },
+            { "type": "monologue", "text": "자막 — 「11월 5일 밤, ○○동 다세대 주택 3층에서 화재. 방화 혐의 수사 중」." },
+            { "type": "monologue", "text": "11월 5일. 그래, 그날이었다." },
+            { "type": "setFlag", "flag": "scene2_news_date_seen" }
+          ],
+          "repeatText": "「11월 5일 밤 ─ 방화 혐의 수사 중」. 같은 자막이 몇 번이고 지나간다."
+        },
+        {
+          "id": "diary",
+          "name": "낡은 일기장",
+          "x": 0.36, "y": 0.84, "w": 0.16, "h": 0.12,
+          "symbol": "book.pages",
+          "a11yHint": "탁자 아래 놓인 일기장을 펼칩니다.",
+          "examineScript": [
+            { "type": "monologue", "text": "내 글씨다. 열아홉 살의 내 글씨." },
+            { "type": "monologue", "text": "「11월 7일. 그날 밤 일은 확실하지 않았다. 어두웠고, 나는 피곤했다. 잘못 본 걸 수도 있다. 잘못 본 거다.」" },
+            { "type": "monologue", "text": "…11월 7일? 나는 이 일기를 '그날 밤'에 썼다고 기억하고 있었는데." },
+            { "type": "monologue", "text": "이틀. 나는 이틀에 걸쳐서, '잘못 본 것'으로 만들기로 결정했던 거다." },
+            { "type": "setFlag", "flag": "scene2_diary_read" },
+            { "type": "achievement", "id": "record_lies" }
+          ],
+          "repeatText": "「잘못 본 거다.」 마침표가 종이를 누른 자국이 아직도 깊다."
+        },
+        {
+          "id": "cabinet",
+          "name": "잠긴 캐비닛",
+          "x": 0.08, "y": 0.78, "w": 0.14, "h": 0.18,
+          "symbol": "lock.rectangle",
+          "a11yHint": "숫자 자물쇠가 달린 캐비닛입니다.",
+          "puzzleId": "livingroom_cabinet"
+        }
+      ],
+      "exit": {
+        "requiredFlag": "scene2_cabinet_open",
+        "lockedPrompt": "캐비닛 안쪽으로 통로가 이어져 있는 것 같다. 자물쇠가 잠겨 있다.",
+        "name": "캐비닛 안쪽 통로",
+        "x": 0.08, "y": 0.78
+      },
+      "exitScript": [
+        { "type": "monologue", "text": "캐비닛 뒷판이 열려 있다. 어른 한 사람이 지나갈 만한 통로. 형광등 불빛이 새어 나온다." },
+        { "type": "transition", "to": "scene3", "style": "door" }
+      ],
+      "transitionStyle": "door"
+    },
+    {
+      "id": "scene3",
+      "index": 3,
+      "title": "기록 보관실",
+      "subtitle": "타인의 증언",
+      "moodDescription": "차갑고 형광등이 깜빡이는 사무적인 공간. 경찰 조사 기록과 언론 보도 자료로 가득한 자료실.",
+      "palette": { "background": "#0F1417", "midground": "#1C2A31", "accent": "#9FD3DB", "fog": "#22343C" },
+      "lightingPreset": "coldFluorescent",
+      "ambiencePreset": "archive",
+      "artKey": "archive",
+      "parallaxIntensity": 0.4,
+      "entryScript": [
+        { "type": "lighting", "preset": "coldFluorescent" },
+        { "type": "sound", "event": "fluorescentHum" },
+        { "type": "monologue", "text": "형광등이 깜빡인다. 서류 캐비닛, 파일 더미, 낡은 CRT 모니터." },
+        { "type": "monologue", "text": "여기는 기억이 아니라 기록의 방이다. 종이 위에 남은, 남들이 본 그날." }
+      ],
+      "hotspots": [
+        {
+          "id": "crt",
+          "name": "CRT 모니터",
+          "x": 0.76, "y": 0.38, "w": 0.20, "h": 0.22,
+          "symbol": "display",
+          "a11yHint": "옛 방송 화면이 재생되는 모니터를 봅니다.",
+          "examineScript": [
+            { "type": "monologue", "text": "당시 뉴스 영상이 재생된다. 불길, 소방차, 담요를 뒤집어쓴 이웃들." },
+            { "type": "sound", "event": "crtNoise" },
+            { "type": "monologue", "text": "화면 노이즈가 점점 심해진다. 지지직 ─ 그리고 마지막 한 프레임." },
+            { "type": "wait", "seconds": 1.2 },
+            { "type": "monologue", "text": "골목 어귀, 카메라를 등진 실루엣 하나. …낯익다. 걸음걸이까지." },
+            { "type": "setFlag", "flag": "scene3_silhouette_seen" }
+          ],
+          "repeatText": "영상은 같은 자리에서 다시 노이즈로 무너진다. 그 실루엣 직전에서."
+        },
+        {
+          "id": "case_files",
+          "name": "재판 기록 파일",
+          "x": 0.30, "y": 0.60, "w": 0.22, "h": 0.20,
+          "symbol": "folder",
+          "a11yHint": "진술서와 목격자 진술을 대조합니다.",
+          "puzzleId": "records_matching"
+        },
+        {
+          "id": "press_clips",
+          "name": "언론 보도 스크랩",
+          "x": 0.14, "y": 0.34, "w": 0.16, "h": 0.20,
+          "symbol": "newspaper",
+          "a11yHint": "벽에 붙은 신문 스크랩을 읽습니다.",
+          "examineScript": [
+            { "type": "monologue", "text": "「이웃 갈등이 부른 방화극」, 「관리비 다툼 끝의 비극」. 제목들이 하나같이 확신에 차 있다." },
+            { "type": "monologue", "text": "기사 속 한지수는 처음부터 범인이었다. 판결이 나오기도 전부터." }
+          ],
+          "repeatText": "잉크가 바랜 헤드라인들. 확신만은 바래지 않았다."
+        },
+        {
+          "id": "file_cabinet",
+          "name": "서류 캐비닛",
+          "x": 0.55, "y": 0.80, "w": 0.20, "h": 0.16,
+          "symbol": "archivebox",
+          "a11yHint": "번호 자물쇠가 달린 서류 캐비닛입니다.",
+          "requiredFlag": "scene3_matching_done",
+          "lockedPrompt": "번호 자물쇠가 달려 있다. 먼저 기록들을 더 살펴봐야 할 것 같다.",
+          "puzzleId": "records_keypad"
+        }
+      ],
+      "exit": {
+        "requiredFlag": "scene3_cabinet_open",
+        "lockedPrompt": "서류 캐비닛 뒷면이 수상하다. 아직 열 방법을 모른다.",
+        "name": "캐비닛 뒷면 통로",
+        "x": 0.55, "y": 0.80
+      },
+      "exitScript": [
+        { "type": "monologue", "text": "캐비닛 뒷면이 통째로 열린다. 좁은 통로 끝, 따뜻한 스탠드 불빛이 보인다." },
+        { "type": "monologue", "text": "저 방이 어느 방인지, 나는 이미 알고 있다." },
+        { "type": "transition", "to": "scene4", "style": "door" }
+      ],
+      "transitionStyle": "door"
+    },
+    {
+      "id": "scene4",
+      "index": 4,
+      "title": "오빠의 방",
+      "subtitle": "지금의 직관",
+      "moodDescription": "8년 전 그대로 보존된 듯한 오빠의 개인 공간. 정갈하지만 어딘가 강박적으로 정리되어 있다.",
+      "palette": { "background": "#17130E", "midground": "#2E2417", "accent": "#E0B36B", "fog": "#3B2F1E" },
+      "lightingPreset": "warmLamp",
+      "ambiencePreset": "bedroom",
+      "artKey": "bedroom",
+      "parallaxIntensity": 0.6,
+      "entryScript": [
+        { "type": "lighting", "preset": "warmLamp" },
+        { "type": "sound", "event": "ambienceShift" },
+        { "type": "monologue", "text": "책상 위 물건들이 자로 잰 듯 평행하게 놓여 있다. 오빠 방이다. 오빠는 원래 이렇게까지 정리하는 사람이 아니었다." },
+        { "type": "monologue", "text": "그날 이후의 오빠는, 이렇게 정리하는 사람이 됐다." }
+      ],
+      "hotspots": [
+        {
+          "id": "desk",
+          "name": "책상과 노트북",
+          "x": 0.28, "y": 0.58, "w": 0.24, "h": 0.20,
+          "symbol": "laptopcomputer",
+          "a11yHint": "책상 위 낡은 노트북을 살펴봅니다.",
+          "examineScript": [
+            { "type": "monologue", "text": "노트북 화면에 검색 기록이 떠 있다. 「누전 화재 원인 감식」, 「방화 판결 재심 조건」, 「양심 고백 공소시효」." },
+            { "type": "monologue", "text": "마지막 검색 날짜는 오빠가 이사 나가기 전날이다." },
+            { "type": "setFlag", "flag": "scene4_laptop_seen" }
+          ],
+          "repeatText": "「양심 고백 공소시효」. 검색창의 커서가 아직 깜빡이는 것 같다."
+        },
+        {
+          "id": "certificates",
+          "name": "전기 관련 자격증",
+          "x": 0.74, "y": 0.30, "w": 0.18, "h": 0.20,
+          "symbol": "checkmark.seal",
+          "a11yHint": "벽에 걸린 자격증들을 봅니다.",
+          "examineScript": [
+            { "type": "monologue", "text": "전기기능사, 내선공사 수료증. 전부 화재 이후에 딴 것들이다." },
+            { "type": "monologue", "text": "그날 이전의 오빠는 무자격이었다. 배선을 만질 자격도, …어쩌면 침묵을 받을 자격도." }
+          ],
+          "repeatText": "액자 속 발급일들이 전부 그날 뒤에 서 있다."
+        },
+        {
+          "id": "closet",
+          "name": "옷장",
+          "x": 0.10, "y": 0.42, "w": 0.18, "h": 0.34,
+          "symbol": "cabinet",
+          "a11yHint": "옷장 문을 엽니다.",
+          "examineScript": [
+            { "type": "sound", "event": "closetLight" },
+            { "type": "monologue", "text": "문을 여는 순간 옷장 안 조명이 켜지고 ─ 섬유유연제 냄새가 확 밀려온다. 오빠의 냄새다." },
+            { "type": "monologue", "text": "죄인의 방에 들어왔다고 생각했는데, 코끝이 기억하는 건 그리운 가족의 방이다. 그 두 감각이 부딪혀서, 잠시 숨을 고른다." },
+            { "type": "wait", "seconds": 1.0 },
+            { "type": "monologue", "text": "옷걸이 안쪽, 비닐에 싸인 작업복. 소매 끝이 그을려 있다." },
+            { "type": "monologue", "text": "8년. 버리지도, 빨지도 못하고 8년." },
+            { "type": "setFlag", "flag": "scene4_workwear_found" },
+            { "type": "achievement", "id": "smoke_in_the_seams" }
+          ],
+          "repeatText": "그을린 소매. 비닐 너머에서도 그 냄새가 나는 것 같다."
+        },
+        {
+          "id": "letter_draft",
+          "name": "편지 초안",
+          "x": 0.52, "y": 0.82, "w": 0.18, "h": 0.14,
+          "symbol": "envelope.open",
+          "a11yHint": "서랍 속 부치지 못한 편지를 읽습니다.",
+          "requiredFlag": "scene4_workwear_found",
+          "lockedPrompt": "잠긴 서랍이다. 방을 더 살펴봐야겠다.",
+          "examineScript": [
+            { "type": "monologue", "text": "서랍 안, 구겨졌다 다시 펴진 편지지. 오빠의 글씨. 수신인 — 하은에게." },
+            { "type": "monologue", "text": "「하은아. 네가 말 안 해준 거, 알고 있어. 근데 나는 그날 이후로 단 하루도 편히 잔 적이 없어.」" },
+            { "type": "monologue", "text": "「고맙다고 해야 하는지, 미안하다고 해야 하는지 8년째 모르겠다. 이 편지도 아마 못 부칠 거야.」" },
+            { "type": "monologue", "text": "「─ 이 방에서 나가려면, 이제 네가 결정해.」" },
+            { "type": "monologue", "text": "…지켜냈다고 생각했다. 아무도 지켜지지 않았다. 죽은 사람도, 오빠도, 나도." },
+            { "type": "setFlag", "flag": "scene4_letter_read" },
+            { "type": "achievement", "id": "unsent_letter" }
+          ],
+          "repeatText": "「이제 네가 결정해.」 그 문장만 반복해서 읽게 된다."
+        },
+        {
+          "id": "dial_lock",
+          "name": "다이얼 자물쇠",
+          "x": 0.85, "y": 0.72, "w": 0.14, "h": 0.18,
+          "symbol": "dial.low",
+          "a11yHint": "글자 다이얼이 달린 자물쇠입니다.",
+          "requiredFlag": "scene4_letter_read",
+          "lockedPrompt": "글자가 새겨진 다이얼 자물쇠. 아직 맞출 문장을 모른다.",
+          "puzzleId": "letter_dial"
+        }
+      ],
+      "exit": {
+        "requiredFlag": "scene4_dial_open",
+        "lockedPrompt": "책장이 벽처럼 굳게 서 있다. 다이얼 자물쇠가 걸려 있다.",
+        "name": "회전하는 책장",
+        "x": 0.85, "y": 0.72
+      },
+      "exitScript": [
+        { "type": "monologue", "text": "책장이 낮은 소리를 내며 회전한다. 그 너머는 지금까지의 어떤 방과도 다르다. 어둡고, 좁고, 천장에서 낮은 진동음이 내려온다." },
+        { "type": "haptic", "pattern": "lowPulse" },
+        { "type": "transition", "to": "scene5", "style": "darkness" }
+      ],
+      "transitionStyle": "darkness"
+    },
+    {
+      "id": "scene5",
+      "index": 5,
+      "title": "심판의 방",
+      "subtitle": "클라이맥스",
+      "moodDescription": "상징적이고 연극적인 공간. 어둡고 좁으며, 천장에서 낮은 진동음이 지속된다. 중앙에 저울 형태의 장치.",
+      "palette": { "background": "#120A0C", "midground": "#26090E", "accent": "#B33A3A", "fog": "#331116" },
+      "lightingPreset": "redSpotlight",
+      "ambiencePreset": "judgement",
+      "artKey": "judgement",
+      "parallaxIntensity": 0.25,
+      "entryScript": [
+        { "type": "lighting", "preset": "redSpotlight" },
+        { "type": "sound", "event": "heartbeatStart" },
+        { "type": "haptic", "pattern": "heartbeatSlow" },
+        { "type": "monologue", "text": "단 하나의 스포트라이트. 그 아래, 저울." },
+        { "type": "monologue", "text": "양쪽 접시 앞에 문구가 새겨져 있다. 왼쪽 ─ 「나는 그때 알고 있었다」. 오른쪽 ─ 「나는 확신이 없었다」." },
+        { "type": "voice", "speaker": "소원", "text": "사실은 충분히 모으셨을 거예요. 그런데 사실을 아무리 모아도, 완전한 답은 나오지 않죠." },
+        { "type": "voice", "speaker": "소원", "text": "그래도 하나를 고르셔야 해요. 그게 이 방의 유일한 규칙이에요." }
+      ],
+      "hotspots": [
+        {
+          "id": "scale",
+          "name": "저울",
+          "x": 0.50, "y": 0.55, "w": 0.34, "h": 0.40,
+          "symbol": "scalemass",
+          "a11yHint": "수집한 증거를 저울에 올려 판결을 내립니다.",
+          "puzzleId": "verdict_scale"
+        }
+      ],
+      "exit": {
+        "requiredFlag": "scene5_verdict_done",
+        "lockedPrompt": "문은 판결이 내려지기 전에는 열리지 않는다.",
+        "name": "열린 문",
+        "x": 0.50, "y": 0.20
+      },
+      "exitScript": [
+        { "type": "transition", "to": "scene6", "style": "whiteout" }
+      ],
+      "transitionStyle": "whiteout"
+    },
+    {
+      "id": "scene6",
+      "index": 6,
+      "title": "마지막 방",
+      "subtitle": "엔딩",
+      "moodDescription": "텅 빈, 장식이 거의 없는 공간. 지금까지의 어떤 방보다도 조용하고 밝다.",
+      "palette": { "background": "#E8E6E1", "midground": "#F5F4F1", "accent": "#8A8782", "fog": "#FFFFFF" },
+      "lightingPreset": "shadowlessWhite",
+      "ambiencePreset": "silence",
+      "artKey": "lastRoom",
+      "parallaxIntensity": 0.0,
+      "entryScript": [
+        { "type": "lighting", "preset": "shadowlessWhite" },
+        { "type": "sound", "event": "allStop" },
+        { "type": "wait", "seconds": 2.0 },
+        { "type": "monologue", "text": "그림자가 없는 방. 벤치 하나. 그 위에 카드 한 장과, 낡은 사진 한 장." },
+        { "type": "monologue", "text": "소원은 나타나지 않는다." }
+      ],
+      "hotspots": [
+        {
+          "id": "old_photo",
+          "name": "옛 사진",
+          "x": 0.58, "y": 0.62, "w": 0.14, "h": 0.14,
+          "symbol": "photo",
+          "a11yHint": "벤치 위의 낡은 사진을 봅니다.",
+          "examineScript": [
+            { "type": "monologue", "text": "열아홉 살의 나다. 화재가 나기 몇 달 전, 골목에서 찍힌 스냅사진." },
+            { "type": "monologue", "text": "이 사진 속의 나는 아직 아무것도 결정하지 않아도 됐다." },
+            { "type": "setFlag", "flag": "scene6_photo_seen" }
+          ],
+          "repeatText": "사진 속의 내가 나를 보고 있다."
+        },
+        {
+          "id": "final_card",
+          "name": "카드",
+          "x": 0.42, "y": 0.62, "w": 0.14, "h": 0.12,
+          "symbol": "rectangle.portrait",
+          "a11yHint": "벤치 위에 남겨진 카드를 읽습니다.",
+          "examineScript": [
+            { "type": "endingCard" },
+            { "type": "setFlag", "flag": "scene6_card_read" }
+          ]
+        }
+      ],
+      "exit": {
+        "requiredFlag": "scene6_card_read",
+        "lockedPrompt": "아직 벤치 위의 것들을 보지 않았다.",
+        "name": "출구",
+        "x": 0.50, "y": 0.25
+      },
+      "exitScript": [
+        { "type": "ending" }
+      ],
+      "transitionStyle": "fade"
+    }
+  ]
+}

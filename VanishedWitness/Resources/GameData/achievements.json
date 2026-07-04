@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "achievements": [
+    {
+      "id": "first_crack",
+      "title": "첫 번째 균열",
+      "detail": "방명록에서 자신의 이름을 발견했다.",
+      "hidden": false
+    },
+    {
+      "id": "record_lies",
+      "title": "기록은 거짓말을 한다",
+      "detail": "일기장과 뉴스의 날짜가 어긋난다는 것을 알아냈다.",
+      "hidden": false
+    },
+    {
+      "id": "ignored_line",
+      "title": "무시된 한 줄",
+      "detail": "확인 불요 처리된 진술 속에서 오빠의 이름을 찾아냈다.",
+      "hidden": false
+    },
+    {
+      "id": "smoke_in_the_seams",
+      "title": "솔기에 밴 연기",
+      "detail": "옷장 안에서 8년 된 그을린 작업복을 발견했다.",
+      "hidden": true
+    },
+    {
+      "id": "unsent_letter",
+      "title": "부치지 못한 편지",
+      "detail": "오빠가 8년 전 쓰다 만 편지를 읽었다.",
+      "hidden": true
+    },
+    {
+      "id": "verdict_reached",
+      "title": "판결",
+      "detail": "심판의 방에서 판결을 내렸다.",
+      "hidden": false
+    },
+    {
+      "id": "weight_of_truth",
+      "title": "진실의 무게",
+      "detail": "「나는 그때 알고 있었다」 쪽의 엔딩에 도달했다.",
+      "hidden": true
+    },
+    {
+      "id": "unanswered",
+      "title": "남겨진 물음",
+      "detail": "「나는 확신이 없었다」 쪽의 엔딩에 도달했다.",
+      "hidden": true
+    },
+    {
+      "id": "both_nights",
+      "title": "그날 밤의 양면",
+      "detail": "두 갈래의 판결을 모두 경험했다.",
+      "hidden": true
+    },
+    {
+      "id": "alone_through_night",
+      "title": "홀로 견딘 밤",
+      "detail": "힌트를 한 번도 쓰지 않고 엔딩에 도달했다.",
+      "hidden": true
+    }
+  ]
+}
